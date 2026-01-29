@@ -1,0 +1,50 @@
+Algorithm Sum_Distinct_Elements
+
+VAR
+    Tab1, Tab2 : ARRAY_OF INTEGERS;
+    n1, n2 : INTEGER;
+    i, j : INTEGER;
+    sum : INTEGER;
+    found : BOOLEAN;
+
+BEGIN
+    READ(n1) ;
+    FOR i FROM 0 TO n1 - 1 DO
+        Read(Tab1[i]); 
+    END_FOR
+
+    Read(n2); 
+    FOR i FROM 0 to n2 - 1 Do
+        Read(Tab2[i]); 
+    END_FOR
+
+    sum := 0;
+
+    // Vérification des éléments du premier tableau
+    FOR i FROM 0 to n1 - 1 Do
+        found := FALSE;
+        FOR j FROM 0 to n2 - 1 Do
+            IF Tab1[i] = Tab2[j] THEN
+                found := TRUE;
+            END_IF
+        END_FOR
+        IF found := FALSE Then
+            sum := sum + Tab1[i];
+        END_IF
+    END_FOR
+
+    //Vérification des éléments du second tableau
+    FOR i FROM 0 to n2 - 1 Do
+        found := FALSE;
+        FOR j FROM 0 to n1 - 1 Do
+            IF Tab2[i] = Tab1[j] THEN
+                found := TRUE;
+            END_IF
+        END_FOR
+        IF found := FALSE THEN
+            sum := sum + Tab2[i];
+        END_IF
+    END_FOR
+
+    WRITE("Sum of distinct elements = ", sum);
+END

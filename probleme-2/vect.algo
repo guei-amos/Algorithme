@@ -1,0 +1,29 @@
+Algorithm Orthogonal_Vectors
+
+Variables
+    v1, v2 : ARRAY_OF REAL;
+    n, k, i, j : INTEGER;
+    ps : REAL;
+
+BEGIN
+    READ(k);         // nombre de couples de vecteurs
+    READ(n);         // dimension des vecteurs
+
+    FOR i FROM 1 to k DO
+        FOR j FROM 0 to n - 1 DO
+            READ(v1[j]); 
+        END_FOR
+
+        FOR j FROM 0 to n - 1 DO
+            READ(v2[j]); 
+        END_FOR
+
+        Call dot_product(v1, v2, n, ps)
+
+        IF ps := 0 THEN
+            WRITE("Vectors are orthogonal");
+        ELSE
+            WRITE("Vectors are not orthogonal"); 
+        END_IF
+    END_FOR
+END
